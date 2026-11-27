@@ -58,9 +58,6 @@ p{margin:0} /* afsnit fylder kolonnen, så tekst og bokse flugter */
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .panel{display:flex;flex-direction:column;gap:3rem}
-.chain{font-family:var(--display);font-size:.95rem;color:var(--muted)}
-.chain b{color:var(--ink)}
-.anim-frame{display:block;width:100%;border:0;aspect-ratio:16/11;background:transparent}
 .mod{display:flex;flex-direction:column;gap:.9rem}
 .mod .n{font-family:var(--display);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .s{color:var(--s)} .w{color:var(--w)} .o{color:var(--o)} .t{color:var(--t)}
@@ -581,8 +578,7 @@ a{color:var(--accent)}
   </header>
 
   <nav class="tabs" role="tablist">
-    <button role="tab" id="tab-overblik" data-tab="overblik" aria-selected="true">Overblik</button>
-    <button role="tab" id="tab-viden" data-tab="viden" aria-selected="false">SWOT</button>
+    <button role="tab" id="tab-viden" data-tab="viden" aria-selected="true">SWOT</button>
     <button role="tab" id="tab-tows" data-tab="tows" aria-selected="false">TOWS</button>
     <button role="tab" id="tab-traening" data-tab="traening" aria-selected="false">Træning</button>
     <button role="tab" id="tab-quiz" data-tab="quiz" aria-selected="false">Quiz</button>
@@ -591,21 +587,8 @@ a{color:var(--accent)}
   </nav>
 
 
-  <!-- OVERBLIK -->
-  <main class="panel" id="p-overblik" role="tabpanel">
-    <section class="mod">
-      <span class="n">Semesteroverblik · animation · 2:34</span>
-      <h2>Fra data til anbefaling</h2>
-      <p>Animationen viser semestrets mål og alle delelementerne på ét kort. Den starter ved anbefalingerne og spørger hele vejen ned: Hvor kommer det fra? Derefter vender den retningen og viser, hvordan fundene bliver til SWOT-punkter, TOWS-alternativer og til sidst anbefalinger. Casen er Cykelværket ApS, den samme som i jeres træning.</p>
-      <p class="chain" aria-label="Kæden i semesteret"><b>Data</b> → <b>Analyser</b> (intern · mikro · makro) → <b>SWOT</b> → <b>TOWS</b> → <b>Strategiske anbefalinger</b></p>
-      <iframe id="fdta" class="anim-frame" src="overblik/fra-data-til-anbefaling.html" title="Animation: Fra data til anbefaling" loading="lazy" allowfullscreen></iframe>
-      <p>Hvert punkt i jeres SWOT skal have et spor tilbage til en analyse. Kan du ikke pege på, hvor et punkt kommer fra, er det et gæt.</p>
-    </section>
-  </main>
-
-
   <!-- VIDEN -->
-  <main class="panel" id="p-viden" role="tabpanel" hidden>
+  <main class="panel" id="p-viden" role="tabpanel">
     <section class="mod">
       <span class="n">1 · Formål</span>
       <h2>SWOT er bindeleddet mellem analyserne og strategien</h2>
@@ -1192,7 +1175,7 @@ a{color:var(--accent)}
   function tabsH(){var t=document.querySelector('.tabs');if(t)document.documentElement.style.setProperty('--tabs-h',t.offsetHeight+'px');}
   tabsH();addEventListener('resize',tabsH);
   /* Links udefra: #fane (fx #tows) åbner fanen; #afsnit (fx #tr-tows) åbner den fane, afsnittet står i, og ruller ned til det */
-  var TABS=['overblik','viden','traening','quiz','tows','i-timen','skabelon'];
+  var TABS=['viden','traening','quiz','tows','i-timen','skabelon'];
   function fromHash(){
     var h=decodeURIComponent((location.hash||'').slice(1));
     if(!h) return;
@@ -1204,11 +1187,6 @@ a{color:var(--accent)}
   }
   fromHash();
   addEventListener('hashchange',fromHash);
-  /* Animationen på Overblik fortæller selv, hvor høj den er */
-  addEventListener('message',function(e){
-    var f=document.getElementById('fdta');
-    if(f&&e.source===f.contentWindow&&e.data&&e.data.type==='fdta-height'){f.style.aspectRatio='auto';f.style.height=e.data.h+'px';}
-  });
   [].forEach.call(document.querySelectorAll('[data-goto]'),function(a){
     a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.goto,true);});
   });

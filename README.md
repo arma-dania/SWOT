@@ -6,7 +6,6 @@ Siden er én selvstændig fil uden byggetrin: `index.html`. `skabelon.html` send
 
 ## Indhold
 
-- **Overblik** (startfanen): animationen *Fra data til anbefaling* (2:34), der viser semestret fra data over analyserne, SWOT og TOWS til strategiske anbefalinger, med Cykelværket som case. Animationen ligger i `overblik/fra-data-til-anbefaling.html` og vises i fanen som iframe, der selv tilpasser sin højde.
 - **SWOT**: SWOT's formål, de to akser, interne og eksterne forhold, kvalitet i SWOT-punkter, prioritering (sandsynlighed × konsekvens, vigtighed × præstation), faldgruber og overgangen til TOWS.
 - **Træning**: seks øvelser på den opdigtede case Cykelværket ApS. SWOT: sortering, find fejlen, prioritering. TOWS: kombinér, hvilket felt, find fejlen.
 - **Quiz**: to quizzer, om SWOT og om TOWS, hver med 13 spørgsmål, forklaringer og resultat fordelt på emner.
@@ -19,7 +18,7 @@ Fanen Skabelon (tidligere `skabelon.html`) lader de studerende udfylde SWOT (pun
 
 ## Links til faner og afsnit
 
-`#overblik`, `#viden`, `#tows`, `#traening`, `#quiz`, `#i-timen` og `#skabelon` åbner fanen. Et link til et afsnits id åbner den fane, afsnittet står i, og ruller ned til det, fx `#tr-tows` (Træning i TOWS) og `#tr-swot` (Træning i SWOT).
+`#viden`, `#tows`, `#traening`, `#quiz`, `#i-timen` og `#skabelon` åbner fanen. Et link til et afsnits id åbner den fane, afsnittet står i, og ruller ned til det, fx `#tr-tows` (Træning i TOWS) og `#tr-swot` (Træning i SWOT).
 
 ## Moodle
 
