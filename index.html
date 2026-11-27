@@ -1174,8 +1174,19 @@ a{color:var(--accent)}
   /* skabelonens statuslinje lægger sig lige under menuen */
   function tabsH(){var t=document.querySelector('.tabs');if(t)document.documentElement.style.setProperty('--tabs-h',t.offsetHeight+'px');}
   tabsH();addEventListener('resize',tabsH);
-  var h=(location.hash||'').slice(1);
-  if(['viden','traening','quiz','tows','i-timen','skabelon'].indexOf(h)>-1) show(h,false);
+  /* Links udefra: #fane (fx #tows) åbner fanen; #afsnit (fx #tr-tows) åbner den fane, afsnittet står i, og ruller ned til det */
+  var TABS=['viden','traening','quiz','tows','i-timen','skabelon'];
+  function fromHash(){
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    if(!h) return;
+    if(TABS.indexOf(h)>-1){show(h,false);return;}
+    var el=document.getElementById(h),panel=el&&el.closest('[id^="p-"]');
+    if(!panel||TABS.indexOf(panel.id.slice(2))<0) return;
+    show(panel.id.slice(2),false);
+    requestAnimationFrame(function(){el.scrollIntoView({block:'start'});});
+  }
+  fromHash();
+  addEventListener('hashchange',fromHash);
   [].forEach.call(document.querySelectorAll('[data-goto]'),function(a){
     a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.goto,true);});
   });

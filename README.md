@@ -16,6 +16,10 @@ Siden er én selvstændig fil uden byggetrin: `index.html`. `skabelon.html` send
 
 Fanen Skabelon (tidligere `skabelon.html`) lader de studerende udfylde SWOT (punkt, kilde, betydning, prioritering) og TOWS (strategi, felt, henvisninger, valgt). Et regelbaseret tjek i browseren stiller spørgsmål, når et punkt er vagt, udokumenteret, mangler kilde eller betydning, ligner en handling, eller ser ud til at stå i det forkerte felt. Strategier kan flyttes til det felt, tjekket foreslår, med ét klik. Arbejdet gemmes i browseren og kan gemmes som fil, åbnes igen og kopieres som tekst til rapporten.
 
+## Links til faner og afsnit
+
+`#viden`, `#tows`, `#traening`, `#quiz`, `#i-timen` og `#skabelon` åbner fanen. Et link til et afsnits id åbner den fane, afsnittet står i, og ruller ned til det, fx `#tr-tows` (Træning i TOWS) og `#tr-swot` (Træning i SWOT).
+
 ## Moodle
 
 `moodle/swot-traening.html` er en selvstændig udgave af fanen Træning (casen og de seks øvelser i SWOT og TOWS) til upload i Moodle som fil. Alt CSS og JavaScript ligger i filen. Den er trukket ud af `index.html`; ændres øvelserne på sitet, skal filen laves igen.
